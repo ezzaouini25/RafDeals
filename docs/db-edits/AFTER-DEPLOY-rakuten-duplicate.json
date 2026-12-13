@@ -1,0 +1,16 @@
+[
+  {
+    "table": "deals",
+    "id": 10,
+    "set": {
+      "is_active": 0
+    }
+  },
+  {
+    "table": "offers",
+    "id": 28,
+    "set": {
+      "is_active": 1
+    }
+  }
+]

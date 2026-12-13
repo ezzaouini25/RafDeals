@@ -1,0 +1,24 @@
+node_modules/
+.next/
+coverage/
+.DS_Store
+*.log
+.env*
+!.env.example
+
+.vercel
+.env*
+
+# database exports hold real data: never commit them
+dump.sql
+*.sql
+*.sql.gz
+
+# TypeScript build cache
+*.tsbuildinfo
+
+# screenshots from the visual checks
+reports/screenshots/
+
+# old values saved by scripts/db-edit.mjs before it writes
+backups/

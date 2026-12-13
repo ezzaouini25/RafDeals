@@ -1,0 +1,148 @@
+import type { Metadata, Viewport } from 'next';
+import { Inter } from 'next/font/google';
+import './globals.css';
+import { ABOUT_URL, SITE_NAME, SITE_URL } from '@/lib/seo';
+import LayoutWrapper from '@/components/LayoutWrapper';
+import HeaderScripts from '@/components/HeaderScripts';
+import DeferredOverlays from '@/components/DeferredOverlays';
+import ConsentLoader from '@/components/ConsentLoader';
+import { heldScripts } from '@/lib/consent-scripts';
+import { getSiteShell } from '@/lib/site-shell';
+import { currentYear } from '@/lib/format';
+import { linkableCategories } from '@/lib/listing';
+import { SpeedInsights } from '@vercel/speed-insights/next';
+import { Analytics } from '@vercel/analytics/react';
+
+const inter = Inter({
+  subsets: ['latin'],
+  display: 'swap',
+  preload: true,
+  variable: '--font-inter',
+});
+
+const DEFAULT_TITLE = 'Online Offers and Deals With the Terms Stated | RafDeals';
+const DEFAULT_DESCRIPTION =
+  'RafDeals lists offers and deals from partner companies, with the main terms stated and an end date where there is one. We may earn a commission.';
+
+export const viewport: Viewport = {
+  width: 'device-width',
+  initialScale: 1,
+  maximumScale: 5,
+  themeColor: '#0f0e47',
+  colorScheme: 'light',
+};
+
+export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
+  title: {
+    default: DEFAULT_TITLE,
+    template: `%s | ${SITE_NAME}`,
+  },
+  description: DEFAULT_DESCRIPTION,
+  applicationName: SITE_NAME,
+  category: 'shopping',
+  authors: [{ name: `${SITE_NAME} Team`, url: ABOUT_URL }],
+  creator: SITE_NAME,
+  publisher: SITE_NAME,
+  referrer: 'origin-when-cross-origin',
+  formatDetection: {
+    email: true,
+    address: false,
+    telephone: false,
+  },
+  openGraph: {
+    type: 'website',
+    locale: 'en_US',
+    url: SITE_URL,
+    siteName: SITE_NAME,
+    title: DEFAULT_TITLE,
+    description: DEFAULT_DESCRIPTION,
+    images: [
+      {
+        url: '/img/og-default.jpg',
+        width: 1254,
+        height: 1254,
+        alt: `${SITE_NAME} — online offers and deals`,
+      },
+    ],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: DEFAULT_TITLE,
+    description: DEFAULT_DESCRIPTION,
+    images: ['/img/og-default.jpg'],
+  },
+  robots: {
+    index: true,
+    follow: true,
+    nocache: false,
+    googleBot: {
+      index: true,
+      follow: true,
+      'max-video-preview': -1,
+      'max-image-preview': 'large',
+      'max-snippet': -1,
+    },
+  },
+  icons: {
+    icon: [
+      { url: '/img/favicons/favicon-16x16.png', sizes: '16x16', type: 'image/png' },
+      { url: '/img/favicons/favicon-32x32.png', sizes: '32x32', type: 'image/png' },
+      { url: '/img/favicons/favicon-48x48.png', sizes: '48x48', type: 'image/png' },
+      { url: '/img/favicons/android-chrome-192x192.png', sizes: '192x192', type: 'image/png' },
+      { url: '/img/favicons/android-chrome-512x512.png', sizes: '512x512', type: 'image/png' },
+    ],
+    shortcut: '/img/favicons/favicon.ico',
+    apple: [
+      { url: '/img/favicons/apple-touch-icon-180x180.png', sizes: '180x180', type: 'image/png' },
+    ],
+  },
+};
+
+export default async function RootLayout({ children }: { children: React.ReactNode }) {
+  const { categories: allCategories, footerLegalPages, headerScripts } = await getSiteShell();
+
+  const offerCategories   = linkableCategories(allCategories, 'offers');
+  const articleCategories = linkableCategories(allCategories, 'articles');
+  const dealCategories    = linkableCategories(allCategories, 'deals');
+
+  const preconnectLinks = ['https://images.unsplash.com'];
+
+  return (
+    <html lang="en" className={inter.variable}>
+      <head>
+        {preconnectLinks.map((url) => (
+          <link key={url} rel="preconnect" href={url} crossOrigin="anonymous" />
+        ))}
+
+        <HeaderScripts placement="head_open" />
+        <HeaderScripts placement="head_close" />
+      </head>
+      <body
+        className={`${inter.className} bg-white text-navy font-sans antialiased`}
+        suppressHydrationWarning
+      >
+        <HeaderScripts placement="body_open" />
+
+        <LayoutWrapper
+          offerCategories={offerCategories}
+          articleCategories={articleCategories}
+          dealCategories={dealCategories}
+          legalPages={footerLegalPages}
+          year={currentYear()}
+        >
+          {children}
+        </LayoutWrapper>
+
+        <DeferredOverlays />
+
+        <SpeedInsights />
+        <Analytics />
+        <ConsentLoader gaId="G-3X5GSFFH9Q" scripts={heldScripts(headerScripts)} />
+        <HeaderScripts placement="body_close" />
+      </body>
+    </html>
+  );
+}
+
+export const revalidate = 3600;

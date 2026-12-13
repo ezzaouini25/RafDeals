@@ -1,0 +1,85 @@
+[
+  {
+    "table": "categories",
+    "id": 17,
+    "set": {
+      "name": "Cashback and Rewards"
+    }
+  },
+  {
+    "table": "categories",
+    "id": 20,
+    "set": {
+      "name": "Banking and Finance"
+    }
+  },
+  {
+    "table": "categories",
+    "id": 24,
+    "set": {
+      "name": "Software and AI Tools"
+    }
+  },
+  {
+    "table": "categories",
+    "id": 25,
+    "set": {
+      "name": "Travel and Points"
+    }
+  },
+  {
+    "table": "categories",
+    "id": 18,
+    "set": {
+      "name": "Mobile Apps and VPN"
+    }
+  },
+  {
+    "table": "categories",
+    "insert": {
+      "name": "Web Hosting and Domains",
+      "slug": "web-hosting-domains",
+      "type": "both",
+      "is_active": 1,
+      "for_offers": 1,
+      "for_deals": 1,
+      "for_articles": 1
+    }
+  },
+  {
+    "table": "categories",
+    "insert": {
+      "name": "Phone, Internet and Home Services",
+      "slug": "phone-internet-home-services",
+      "type": "both",
+      "is_active": 1,
+      "for_offers": 1,
+      "for_deals": 0,
+      "for_articles": 1
+    }
+  },
+  {
+    "table": "categories",
+    "insert": {
+      "name": "Furniture and Home Decor",
+      "slug": "furniture-home-decor",
+      "type": "both",
+      "is_active": 1,
+      "for_offers": 0,
+      "for_deals": 1,
+      "for_articles": 1
+    }
+  },
+  {
+    "table": "categories",
+    "insert": {
+      "name": "Electronics and Smart Home",
+      "slug": "electronics-smart-home",
+      "type": "both",
+      "is_active": 1,
+      "for_offers": 0,
+      "for_deals": 1,
+      "for_articles": 1
+    }
+  }
+]
